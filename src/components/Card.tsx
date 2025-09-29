@@ -1,7 +1,7 @@
 import { useCart } from '../hooks/useCart';
 
 type Props = {
-  id: number;
+  id: string;
   title: string;
   price: number;
   image: string;

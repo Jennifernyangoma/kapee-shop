@@ -1,10 +1,12 @@
-import { useState } from 'react';
-import { FiHeart, FiSearch, FiShoppingCart, FiStar } from 'react-icons/fi';
-import Modal from './Modal';
-import type { Product } from '../data/products';
+import { useState } from "react";
+import { FiHeart, FiEye, FiShoppingCart, FiStar } from "react-icons/fi";
+import Modal from "./Modal";
+import type { Product } from "../data/products";
+import { useCart } from "../hooks/useCart";
 
 export default function ProductCard({ product }: { product: Product }) {
   const [open, setOpen] = useState(false);
+  const { addToCart } = useCart();
 
   return (
     <div className="card relative overflow-hidden">
@@ -35,7 +37,7 @@ export default function ProductCard({ product }: { product: Product }) {
             <FiStar
               key={i}
               className={
-                i < product.rating ? 'text-yellow-500' : 'text-gray-300'
+                i < (product.rating || 0) ? "text-yellow-500" : "text-gray-300"
               }
             />
           ))}
@@ -45,7 +47,9 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
 
         <div className="mt-2 flex items-center gap-2">
-          <span className="text-lg font-bold">${product.price.toFixed(2)}</span>
+          <span className="text-lg font-bold text-red-500">
+            ${product.price.toFixed(2)}
+          </span>
           {product.compareAt && (
             <span className="text-sm text-gray-400 line-through">
               ${product.compareAt.toFixed(2)}
@@ -62,12 +66,24 @@ export default function ProductCard({ product }: { product: Product }) {
             onClick={() => setOpen(true)}
             title="Quick View"
           >
-            <FiSearch />
+            <FiEye />
           </button>
-          <button className="btn-primary">
+          <button
+            className="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold rounded-lg flex items-center justify-center px-3 py-2 transition"
+            onClick={() =>
+              addToCart({
+                id: product.id,
+                title: product.title,
+                price: product.price,
+                image: product.image,
+                quantity: 1,
+              })
+            }
+          >
             <FiShoppingCart className="mr-2" /> Add
           </button>
         </div>
+
       </div>
 
       {/* Quick View Modal */}
@@ -80,7 +96,9 @@ export default function ProductCard({ product }: { product: Product }) {
           />
           <div>
             <h4 className="text-lg font-semibold">{product.title}</h4>
-            <p className="mt-2 text-sm text-gray-600">{product.description}</p>
+            <p className="mt-2 text-sm text-gray-600">
+              {product.description}
+            </p>
             <div className="mt-4 flex items-center gap-3">
               <span className="text-2xl font-bold">
                 ${product.price.toFixed(2)}
@@ -91,7 +109,20 @@ export default function ProductCard({ product }: { product: Product }) {
                 </span>
               )}
             </div>
-            <button className="btn-primary mt-4 w-full">Add to Cart</button>
+            <button
+              className="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold rounded-lg px-4 py-2 mt-4 w-full transition "
+              onClick={() =>
+                addToCart({
+                  id: product.id,
+                  title: product.title,
+                  price: product.price,
+                  image: product.image,
+                  quantity: 1,
+                })
+              }
+            >
+              Add to Cart
+            </button>
           </div>
         </div>
       </Modal>

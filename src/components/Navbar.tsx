@@ -1,15 +1,19 @@
 import { Link, NavLink } from 'react-router-dom';
-import { FiUser, FiShoppingCart } from 'react-icons/fi';
+import { FiUser, FiShoppingCart, FiLogOut } from 'react-icons/fi';
 import TopBar from './TopBar';
 import SearchBar from './SearchBar';
 import CategoryMenu from './CategoryMenu';
-import { useCart } from '../hooks/useCart'; 
+import { useCart } from '../hooks/useCart';
+import { useAuth } from '../context/AuthContext'; // Make sure you have this
+
 export default function Navbar() {
-  const { cart } = useCart(); 
+  const { cart } = useCart();
   const cartCount = cart.length;
 
+  const { user, logout } = useAuth(); // get current user and logout function
+
   return (
-    <header className="sticky top-0 z-40 ">
+    <header className="sticky top-0 z-40">
       <TopBar />
       <div className="w-full bg-white">
         <div className="container-max flex items-center gap-4 py-4">
@@ -20,13 +24,27 @@ export default function Navbar() {
             <SearchBar />
           </div>
           <nav className="ml-auto flex items-center gap-4">
-            <NavLink
-              to="/account"
-              className="flex items-center gap-1 hover:underline"
-            >
-              <FiUser />
-              <span className="hidden sm:inline">Hello, Sign In</span>
-            </NavLink>
+            {user ? (
+              <div className="flex items-center gap-2">
+                <FiUser className="text-xl" />
+                <span className="hidden sm:inline">Hello, {user.username}</span>
+                <button
+                  onClick={logout}
+                  className="flex items-center gap-1 text-sm text-red-500 hover:underline"
+                >
+                  <FiLogOut />
+                  <span className="hidden sm:inline">Logout</span>
+                </button>
+              </div>
+            ) : (
+              <NavLink
+                to="/account"
+                className="flex items-center gap-1 hover:underline"
+              >
+                <FiUser />
+                <span className="hidden sm:inline">Hello, Sign In</span>
+              </NavLink>
+            )}
             <NavLink
               to="/cart"
               className="relative flex items-center gap-1 hover:underline"

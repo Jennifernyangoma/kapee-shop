@@ -2,22 +2,23 @@ export type Product = {
   id: string;
   title: string;
   image: string;
-  category: string;
+  category?: string;   // made optional, backend may not send it
   price: number;
   compareAt?: number;
-  rating: number; // 0-5
-  reviews: number;
-  description: string;
+  rating?: number;     // made optional
+  reviews?: number;    // made optional
+  description?: string; 
   badge?: { label: string; color: string };
   tag?: 'featured' | 'popular' | 'new';
 };
 
+// Keep this as fallback dummy data
 export const products: Product[] = [
   {
     id: 'p1',
-    title: 'Noise Cancelling Headphones ZX-500',
-    image: 'https://picsum.photos/600/400?random=101',
-    category: 'Headphones',
+    title: 'iphone 17 pro',
+    image: '/images/iphone17.jpg',
+    category: 'IPhones17',
     price: 129.99,
     compareAt: 169.99,
     rating: 4,
@@ -28,8 +29,8 @@ export const products: Product[] = [
   },
   {
     id: 'p2',
-    title: '4K Smart TV 55” Ultra HDR',
-    image: 'https://picsum.photos/600/400?random=102',
+    title: 'smart tv',
+    image: '/image/tv.jpg',
     category: 'TVs',
     price: 599.0,
     compareAt: 749.0,
@@ -37,7 +38,7 @@ export const products: Product[] = [
     reviews: 324,
     description: 'Crisp 4K panel with HDR10+ and streaming apps.',
     badge: { label: 'HOT', color: '#f59e0b' },
-    tag: 'popular',
+    tag: 'featured',
   },
   {
     id: 'p3',

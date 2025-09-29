@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 export default function TopBar() {
   return (
-    <div className="w-full bg-yellow-400 text-black text-sm">
+    <div className="w-full bg-green-400 text-black text-sm">
       <div className="container-max flex items-center justify-between py-2 gap-3">
         <p className="hidden md:block">
           <span className="font-semibold">SUMMER SALE</span>, Get 40% Off for
@@ -13,13 +13,13 @@ export default function TopBar() {
         </p>
         <div className="flex-1 md:flex-none" />
         <div className="flex items-center gap-4">
-          <select className="bg-yellow-400 text-black">
+          <select className="bg-green-400 text-black">
             <option>English</option>
             <option>Français</option>
             <option>Deutsch</option>
             <option>العربية</option>
           </select>
-          <select className="bg-yellow-400 text-black">
+          <select className="bg-green-400 text-black">
             <option>$ Dollar (US)</option>
             <option>₹ RUPEE (INR)</option>
             <option>£ Pound (UK)</option>
